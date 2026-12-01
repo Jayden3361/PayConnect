@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PayConnect local databases
+/payconnect-demo.sqlite3*
+/payconnect-stage1.db*
