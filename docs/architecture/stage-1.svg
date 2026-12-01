@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1005 455" role="img" aria-labelledby="title desc"><title id="title">PayConnect Stage 1 request and event flows</title><desc id="desc">A merchant submits a payment to an API. The provider also sends signed events. Both paths record money movements in the same database.</desc><defs><marker id="arrow" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="none" stroke="#3b536a" stroke-width="2"/></marker></defs><rect width="1005" height="455" fill="white"/><g font-family="Arial, sans-serif">
+<text x="36" y="48" font-size="27" font-weight="700" fill="#122b44">Payment requests and provider events</text><text x="36" y="77" font-size="17" fill="#435669">A payment can be reported more than once. The ledger must still record it once.</text>
+<rect x="36" y="113" width="205" height="93" rx="10" fill="#eef1f3" stroke="#7d91a4"/>
+<text x="138.5" y="152" text-anchor="middle" fill="#152d42" font-size="20" font-weight="700">Merchant</text>
+<text x="138.5" y="179" text-anchor="middle" fill="#34485c" font-size="15">API key · idempotency key</text>
+<rect x="377" y="113" width="232" height="93" rx="10" fill="#e7f1ff" stroke="#7d91a4"/>
+<text x="493.0" y="152" text-anchor="middle" fill="#152d42" font-size="20" font-weight="700">Payment API</text>
+<text x="493.0" y="179" text-anchor="middle" fill="#34485c" font-size="15">Create · look up · refund</text>
+<rect x="749" y="113" width="220" height="93" rx="10" fill="#f0ecfb" stroke="#7d91a4"/>
+<text x="859.0" y="152" text-anchor="middle" fill="#152d42" font-size="20" font-weight="700">Payment provider</text>
+<text x="859.0" y="179" text-anchor="middle" fill="#34485c" font-size="15">Local mock or Stripe test</text>
+<rect x="749" y="304" width="220" height="93" rx="10" fill="#f0ecfb" stroke="#7d91a4"/>
+<text x="859.0" y="343" text-anchor="middle" fill="#152d42" font-size="20" font-weight="700">Webhook handler</text>
+<text x="859.0" y="370" text-anchor="middle" fill="#34485c" font-size="15">Check signature · deduplicate</text>
+<rect x="377" y="304" width="232" height="93" rx="10" fill="#e5f6ec" stroke="#7d91a4"/>
+<text x="493.0" y="343" text-anchor="middle" fill="#152d42" font-size="20" font-weight="700">Database</text>
+<text x="493.0" y="370" text-anchor="middle" fill="#34485c" font-size="15">Payments · ledger · events</text>
+<polyline points="241,157 377,157" stroke="#3b536a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="309" y="145" text-anchor="middle" fill="#435669" font-size="15">request</text>
+<polyline points="609,157 749,157" stroke="#3b536a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="679" y="145" text-anchor="middle" fill="#435669" font-size="15">provider call</text>
+<polyline points="859,206 859,304" stroke="#3b536a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="915" y="258" text-anchor="middle" fill="#435669" font-size="15">signed event</text>
+<polyline points="749,351 609,351" stroke="#3b536a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="679" y="339" text-anchor="middle" fill="#435669" font-size="15">apply event</text>
+<polyline points="493,206 493,304" stroke="#3b536a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+<text x="559" y="259" text-anchor="middle" fill="#435669" font-size="15">record outcome</text>
+</g></svg>
